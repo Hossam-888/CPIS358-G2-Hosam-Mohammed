@@ -1,26 +1,38 @@
+@model IEnumerable<BurgerKingWebApp2.Models.MenuItems>
+
 @{
-    ViewData["Title"] = "Account";
-    var cookies = Context.Request.Cookies;
+    ViewData["Title"] = "Menu";
 }
-<div class="container">
-    <h1 class="mt-5">Account Information</h1>
-    <div class="card mt-3">
-        <div class="card-body">
-            <h5 class="card-title">Cookie Values</h5>
-            <ul>
-                @foreach (var c in cookies)
-                {
-                    <li>@c.Key : @c.Value</li>
-                }
-            </ul>
-        </div>
-    </div>
-    <div class="card mt-3">
-        <div class="card-body">
-            <h5 class="card-title">Session Values</h5>
-            <ul>@ViewBag.sessionId</ul>
-            <ul>@ViewBag.sessionUserName</ul>
-        </div>
-    </div>
-    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mt-3">Back to Home</a>
-</div>
+
+<h1>Our Menu</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Category)</th>
+            <th>@Html.DisplayNameFor(model => model.Price)</th>
+            <th>@Html.DisplayNameFor(model => model.Description)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.Name)</td>
+                <td>@Html.DisplayFor(model => item.Category)</td>
+                <td>@Html.DisplayFor(model => item.Price)</td>
+                <td>@Html.DisplayFor(model => item.Description)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

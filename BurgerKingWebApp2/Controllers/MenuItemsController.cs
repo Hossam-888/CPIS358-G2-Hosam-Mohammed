@@ -50,7 +50,7 @@ public class MenuItemsController : Controller
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Category,Price,Description")] MenuItem menuitem)
+    public async Task<IActionResult> Create([Bind("Id,Name,Category,Price,Description")] MenuItems menuitem)
     {
         if (ModelState.IsValid)
         {
@@ -84,7 +84,7 @@ public class MenuItemsController : Controller
     [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Category,Price,Description")] MenuItem menuitem)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Category,Price,Description")] MenuItems menuitem)
     {
         if (id != menuitem.Id)
         {
