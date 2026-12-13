@@ -1,61 +1,58 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Burger King</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] | Burger King</title>
+    <!-- Bootstrap (used by the generated ASP.NET forms and tables) -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Our external style sheet -->
     <link rel="stylesheet" href="~/css/style.css" />
-    <link rel="stylesheet" href="~/BurgerKingWebApp2.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Burger King</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="MenuItems" asp-action="Index">Menu</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="MenuItems" asp-action="SearchForm">Search</a>
-                        </li>
-                        <li class="nav-item">
-    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Index">User Account</a>
-</li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
-            </div>
-        </nav>
+    <!-- Master page header: shown on every page -->
+    <header class="site-header" style="border-top: 4px solid #ffb36b;">
+        <h1><img src="~/images/Burger-King-Logo.png" alt="Burger King Logo" width="95"> Burger King</h1>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 1448 - Burger King - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+    <!-- Master page menu: shown on every page -->
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a asp-controller="Home" asp-action="Index"><img src="~/images/home.png" alt=""> Home</a></li>
+            <li><a asp-controller="MenuItems" asp-action="Index"><img src="~/images/fast-food.png" alt=""> Menu</a></li>
+            <li><a asp-controller="MenuItems" asp-action="SearchForm">Search</a></li>
+            <li><a asp-controller="Home" asp-action="Privacy"><img src="~/images/information-button.png" alt=""> About Us</a></li>
+            <li><a asp-controller="Account" asp-action="Index">User Account</a></li>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <li><a asp-area="Identity" asp-page="/Account/Manage/Index">Hello @User.Identity?.Name!</a></li>
+                <li>
+                    <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" style="display:inline;">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li><a asp-area="Identity" asp-page="/Account/Login"><img src="~/images/login.png" alt=""> Login</a></li>
+                <li><a asp-area="Identity" asp-page="/Account/Register">Sign Up</a></li>
+            }
+        </ul>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Burger King - Group 2, CPIS358</p>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- Our external JavaScript file -->
     <script src="~/js/script.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
