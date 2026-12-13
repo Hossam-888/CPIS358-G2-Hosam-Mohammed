@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BurgerKingWebApp2.Models;
 using BurgerKingWebApp2.Data;
-
+using Microsoft.AspNetCore.Authorization;
 public class MenuItemsController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -38,6 +38,7 @@ public class MenuItemsController : Controller
     }
 
     // GET: MENUITEMS/Create
+    [Authorize]
     public IActionResult Create()
     {
         return View();
@@ -46,6 +47,7 @@ public class MenuItemsController : Controller
     // POST: MENUITEMS/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create([Bind("Id,Name,Category,Price,Description")] MenuItem menuitem)
@@ -60,6 +62,7 @@ public class MenuItemsController : Controller
     }
 
     // GET: MENUITEMS/Edit/5
+    [Authorize]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -78,6 +81,7 @@ public class MenuItemsController : Controller
     // POST: MENUITEMS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Category,Price,Description")] MenuItem menuitem)
@@ -111,6 +115,7 @@ public class MenuItemsController : Controller
     }
 
     // GET: MENUITEMS/Delete/5
+    [Authorize]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -129,6 +134,7 @@ public class MenuItemsController : Controller
     }
 
     // POST: MENUITEMS/Delete/5
+    [Authorize]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
